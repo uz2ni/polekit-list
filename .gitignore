@@ -1,0 +1,28 @@
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# 환경변수 (비밀값) — .env.example만 커밋한다
+.env
+.env.*
+!.env.example
+
+# Backend (Gradle)
+backend/.gradle/
+backend/build/
+backend/out/
+backend/bin/
+backend/.kotlin/
+
+# Frontend (Node)
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+*.log
+npm-debug.log*
+*.tsbuildinfo
+.eslintcache

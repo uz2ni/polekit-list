@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "source ~/.nvm/nvm.sh && cd frontend && nvm use 26 >/dev/null && npm run dev -- --strictPort"],
+      "port": 5173
+    }
+  ]
+}
