@@ -7,6 +7,8 @@
 | [01-requirements.md](docs/01-requirements.md) | 기능 요구사항, 정책, 화면 목록 |
 | [02-api-design.md](docs/02-api-design.md) | 엔드포인트, 공통 응답 형식, 에러 코드, 리프레시 토큰 구조 |
 | [03-db-design.md](docs/03-db-design.md) | 테이블·인덱스·쿼리, 동시성 처리 |
+| [04-ui-design.md](docs/04-ui-design.md) | UI 디자인(토큰, 컴포넌트, 화면 구성, 성장 단계) |
+| [05-git-convention.md](docs/05-git-convention.md) | 브랜치·커밋·PR 규칙 |
 
 ## 기술 스택
 

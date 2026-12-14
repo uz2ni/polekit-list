@@ -11,6 +11,7 @@
 | `docs/02-api-design.md` | 엔드포인트, 공통 응답 형식, 에러 코드, 리프레시 토큰 Redis 구조 |
 | `docs/03-db-design.md` | PostgreSQL 테이블·인덱스·쿼리, 동시성 처리, 탈퇴 처리 순서 |
 | `docs/04-ui-design.md` | UI 디자인 v3: 디자인 토큰, 컴포넌트, 화면별 구성, 성장 단계(화분) 표시, 프론트 구현 시 주의점 |
+| `docs/05-git-convention.md` | 브랜치(main·develop·feature/*), 머지 방식, 커밋 메시지, PR 규칙 |
 
 - 문서끼리 다르면 **DB는 `03-db-design.md`, API는 `02-api-design.md`가 우선**이다. `01-requirements.md` 5장 데이터 모델은 초안이라 오래됐다.
 - 설계와 다르게 구현해야 할 이유가 생기면, 임의로 바꾸지 말고 사용자에게 먼저 묻는다. 합의되면 해당 문서도 같이 고친다.
@@ -77,6 +78,7 @@ polekit-list/
 - 새 기능은 테스트와 함께 만든다. 리포지토리·쿼리 테스트는 H2가 아니라 Testcontainers PostgreSQL로 한다(PostgreSQL 전용 문법을 쓰기 때문).
 - 설계상 선택을 할 때는 짧게라도 근거를 남긴다(커밋 메시지, 코드 주석, 또는 `docs/`).
 - 커밋·푸시는 사용자가 요청할 때만 한다.
+- 브랜치는 `docs/05-git-convention.md`를 따른다: 작업은 `develop`에서 `feature/{작업명}`을 만들어 하고 PR로 `develop`에 합친다. `main`·`develop`에 직접 커밋하지 않는다.
 
 ## 명령어
 
