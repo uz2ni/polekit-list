@@ -5,7 +5,7 @@ paths:
 
 # 백엔드 코드 규칙
 
-설계 결정(응답 형식, 소유권 404, enum 매핑, 삭제 순서, 인증)은 CLAUDE.md "핵심 결정"과 `docs/02`·`docs/03`을 따른다. 이 파일은 **코드를 어떻게 짜는지**만 다룬다. 처음엔 핵심만 두고, 같은 설명을 반복하게 되면 추가한다.
+이 파일은 설계 문서와 CLAUDE.md에 **없는** 코드 작성 규칙만 둔다. 설계 결정과 그 금지 사항(ORDINAL, CASCADE, `ddl-auto`, 사용 횟수 원자 연산, 소유권 404, 시간대 등)은 CLAUDE.md "핵심 결정"이 원본이며 여기서 반복하지 않는다. 근거는 `docs/02`·`docs/03`. 처음엔 핵심만 두고, 같은 설명을 반복하게 되면 추가한다.
 
 ## 구조
 
@@ -20,7 +20,7 @@ paths:
 - 비즈니스 오류는 `throw new BusinessException(ErrorCode.XXX)`. 새 코드가 필요하면 `ErrorCode`에 추가하고 `docs/02` 9장도 고친다.
 - 메서드 이름은 동사 + 목적어(`createCard`, `findCardById`), boolean은 `is`/`has`/`can`으로 시작한다.
 - Lombok은 `@Getter`, `@RequiredArgsConstructor`, 엔티티의 `@NoArgsConstructor(access = PROTECTED)`, `@Slf4j`만 쓴다.
-- 기록 날짜와 "오늘" 판정은 `KstDates`를 쓴다. `LocalDate.now()`를 직접 부르지 않는다(테스트에서 `Clock`을 바꿀 수 없다).
+- 날짜 계산은 `KstDates`(주입된 `Clock` 사용)를 쓴다. `LocalDate.now()`를 직접 부르지 않는다(테스트에서 시간을 고정할 수 없다).
 - 설계상 선택을 한 코드에는 왜 그렇게 했는지 짧은 주석을 남긴다.
 
 ## 금지
@@ -29,8 +29,6 @@ paths:
 - 엔티티를 API 응답으로 그대로 반환
 - 엔티티에 `@Setter`, `@Data`, `@Builder` (상태 변경은 의미 있는 메서드로)
 - `Optional`을 필드나 메서드 파라미터로 사용
-- `@Enumerated(EnumType.ORDINAL)`, `ON DELETE CASCADE`, `ddl-auto` 를 `validate` 외 값으로 변경
-- 기술명 사용 횟수를 엔티티 읽고 수정하는 방식으로 증감 (DB 원자 연산만)
 - 비밀값을 코드·설정 파일에 직접 작성 (환경변수만)
 
 ## Spring Boot 4 주의 (헷갈리기 쉬운 것)
