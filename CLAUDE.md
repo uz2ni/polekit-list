@@ -78,7 +78,7 @@ polekit-list/
 - 새 기능은 테스트와 함께 만든다. 리포지토리·쿼리 테스트는 H2가 아니라 Testcontainers PostgreSQL로 한다(PostgreSQL 전용 문법을 쓰기 때문).
 - 설계상 선택을 할 때는 짧게라도 근거를 남긴다(커밋 메시지, 코드 주석, 또는 `docs/`).
 - 커밋·푸시는 사용자가 요청할 때만 한다.
-- 브랜치는 `docs/05-git-convention.md`를 따른다: 작업은 `develop`에서 `feature/{작업명}`을 만들어 하고 PR로 `develop`에 합친다. `main`·`develop`에 직접 커밋하지 않는다.
+- 브랜치는 `docs/05-git-convention.md`를 따른다: 기능 작업은 `develop`에서 `feature/{작업명}`을 만들어 하고 PR로 `develop`에 합친다. `main`은 PR로만 합칠 수 있다(GitHub 규칙). `develop` 직접 커밋은 작은 문서·설정 수정만 한다.
 
 ## 명령어
 
