@@ -52,6 +52,7 @@ polekit-list/
 - **기술명 사용 횟수**는 DB 원자 연산으로 증감한다(엔티티 읽고 수정하는 방식 금지, 갱신 손실). 자동완성은 DB 조회로 먼저 구현하고, 부하 측정 후 Redis Sorted Set으로 개선한다.
 - **인증**: 액세스 토큰 30분(프론트 메모리 + `Authorization: Bearer`), 리프레시 토큰 14일 + 로테이션(HttpOnly·Secure·SameSite=Strict·`Path=/api/auth` 쿠키). 리프레시 토큰은 Redis에 `refresh:{userId}` 해시로 기기별 저장(원문 대신 해시). 비밀번호 변경·탈퇴 시 키 전체 삭제.
 - **재발급 API는 쿠키 우선, 없으면 요청 본문**에서 리프레시 토큰을 읽는다(추후 앱 대비).
+- **앱 클라이언트**(`X-Client-Type: app` 헤더)는 리프레시 토큰을 쿠키 대신 응답·요청 본문으로 주고받는다. 웹은 쿠키 유지. 로직은 한 벌, 전달 통로만 다르다. 앱 출처만 CORS 허용. 앱은 웹 완성 후 Capacitor로 감싼다.
 - **성장 단계**(담아둠·도전 중·감 잡는 중·완성)는 카드의 가장 좋은 결과로 정하고 저장하지 않는다. 서버는 `bestResult`만 내려주고 단계 이름·그림은 프론트에서 매핑한다.
 - **UI는 `docs/04-ui-design.md`(v3 확정)를 따른다.** 시안: https://claude.ai/artifact/WvP5LUQ7WNiFafbwwpwdNQ (`v3 확정` 페이지)
 
