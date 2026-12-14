@@ -1,12 +1,12 @@
 # 로컬 인프라: PostgreSQL + Redis
 # 접속 정보는 .env에서 읽는다 (.env.example 참고)
-name: pole-memo
+name: polekit-list
 
 services:
   postgres:
     # AWS RDS가 지원하는 최신 메이저(18)와 맞춘다
     image: postgres:18.6-alpine
-    container_name: pole-memo-postgres
+    container_name: polekit-list-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -26,7 +26,7 @@ services:
 
   redis:
     image: redis:8.10-alpine
-    container_name: pole-memo-redis
+    container_name: polekit-list-redis
     restart: unless-stopped
     # AOF: 재시작 후에도 리프레시 토큰이 유지되게 한다
     command: ["redis-server", "--appendonly", "yes"]

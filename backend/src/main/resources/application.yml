@@ -1,7 +1,7 @@
 # 모든 프로필 공통 설정. 비밀값은 환경변수로만 받는다.
 spring:
   application:
-    name: polememo
+    name: polekitlist
   profiles:
     default: local
 

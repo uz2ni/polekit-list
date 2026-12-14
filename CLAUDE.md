@@ -1,4 +1,4 @@
-# 폴메모장 (Pole Memo)
+# 폴킷리스트 (PoleKit List)
 
 폴댄서가 기술(무브) 단위로 연습 기록을 쌓고 개인 통계를 보는 서비스다. 기술 1개 = 카드 1개, 카드 아래에 기록이 쌓인다.
 1인 개발 프로젝트이며, **백엔드 설계·구현 역량을 보여주는 포트폴리오**가 주요 목적이다. 그래서 "왜 이렇게 설계했는지" 근거를 남기는 것이 코드만큼 중요하다.
@@ -25,7 +25,7 @@
 ## 저장소 구조
 
 ```
-pole-memo/
+polekit-list/
 ├── backend/        Spring Boot API (Gradle)
 ├── frontend/       Vue 3 + Vite
 ├── docs/           설계 문서
@@ -90,7 +90,7 @@ cd frontend && npm run dev                 # :5173, /api → :8080 프록시
 cd frontend && npm run lint && npm run build
 cd frontend && npm run gen:api             # 백엔드 실행 중일 때 OpenAPI → src/types/openapi.d.ts
 
-psql -h localhost -p 5433 -U polememo polememo   # DB 접속 (비밀번호는 .env)
+psql -h localhost -p 5433 -U polekitlist polekitlist   # DB 접속 (비밀번호는 .env)
 ```
 
 - Swagger UI(local만): http://localhost:8080/api/swagger-ui.html, 명세: `/api/docs`

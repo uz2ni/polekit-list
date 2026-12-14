@@ -1,4 +1,4 @@
-# 폴메모장 (Pole Memo)
+# 폴킷리스트 (PoleKit List)
 
 폴댄서가 기술(무브) 단위로 연습 기록을 쌓고 개인 통계를 보는 서비스입니다. 기술 1개가 카드 1개이고, 카드 아래에 날짜·결과·메모로 기록이 쌓이며, 주간 출석률·출석 달력·가장 많이 시도한 기술 같은 개인 통계를 보여줍니다. 백엔드 설계·구현 역량을 보여주는 1인 포트폴리오 프로젝트이며, 설계 근거는 [`docs/`](docs/)에 정리되어 있습니다.
 
@@ -21,9 +21,9 @@
 ## 저장소 구조
 
 ```
-pole-memo/
+polekit-list/
 ├── backend/            Spring Boot API (Gradle)
-│   └── src/main/java/com/yujamong/polememo/
+│   └── src/main/java/com/yujamong/polekitlist/
 │       ├── auth, member, techname, card, record, stats   도메인 패키지
 │       └── global/     공통 응답·예외·보안·설정·BaseEntity·시간 유틸
 ├── frontend/           Vue 3 + Vite

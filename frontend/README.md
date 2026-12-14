@@ -1,4 +1,4 @@
-# pole-memo frontend
+# 폴킷리스트 frontend
 
 Vue 3 + Vite + TypeScript. 실행 방법은 루트 [README](../README.md)를 참고한다.
 
