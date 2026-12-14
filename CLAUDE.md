@@ -10,6 +10,7 @@
 | `docs/01-requirements.md` | 기능 요구사항, 정책(카드·기술명·기록·통계·회원·토큰), 화면 목록과 흐름 |
 | `docs/02-api-design.md` | 엔드포인트, 공통 응답 형식, 에러 코드, 리프레시 토큰 Redis 구조 |
 | `docs/03-db-design.md` | PostgreSQL 테이블·인덱스·쿼리, 동시성 처리, 탈퇴 처리 순서 |
+| `docs/04-ui-design.md` | UI 디자인 v3: 디자인 토큰, 컴포넌트, 화면별 구성, 성장 단계(화분) 표시, 프론트 구현 시 주의점 |
 
 - 문서끼리 다르면 **DB는 `03-db-design.md`, API는 `02-api-design.md`가 우선**이다. `01-requirements.md` 5장 데이터 모델은 초안이라 오래됐다.
 - 설계와 다르게 구현해야 할 이유가 생기면, 임의로 바꾸지 말고 사용자에게 먼저 묻는다. 합의되면 해당 문서도 같이 고친다.
@@ -51,6 +52,8 @@ polekit-list/
 - **기술명 사용 횟수**는 DB 원자 연산으로 증감한다(엔티티 읽고 수정하는 방식 금지, 갱신 손실). 자동완성은 DB 조회로 먼저 구현하고, 부하 측정 후 Redis Sorted Set으로 개선한다.
 - **인증**: 액세스 토큰 30분(프론트 메모리 + `Authorization: Bearer`), 리프레시 토큰 14일 + 로테이션(HttpOnly·Secure·SameSite=Strict·`Path=/api/auth` 쿠키). 리프레시 토큰은 Redis에 `refresh:{userId}` 해시로 기기별 저장(원문 대신 해시). 비밀번호 변경·탈퇴 시 키 전체 삭제.
 - **재발급 API는 쿠키 우선, 없으면 요청 본문**에서 리프레시 토큰을 읽는다(추후 앱 대비).
+- **성장 단계**(담아둠·도전 중·감 잡는 중·완성)는 카드의 가장 좋은 결과로 정하고 저장하지 않는다. 서버는 `bestResult`만 내려주고 단계 이름·그림은 프론트에서 매핑한다.
+- **UI는 `docs/04-ui-design.md`(v3 확정)를 따른다.** 시안: https://claude.ai/artifact/WvP5LUQ7WNiFafbwwpwdNQ (`v3 확정` 페이지)
 
 ## 구현 시 주의할 것 (기억해둔 함정)
 
@@ -66,7 +69,6 @@ polekit-list/
 
 - 기술명 등록 방식: 현재 문서는 `INSERT ... ON CONFLICT DO NOTHING` 후 재조회. `ON CONFLICT DO UPDATE SET usage_count = usage_count + 1 ... RETURNING id`로 "없으면 생성, 있으면 +1"을 한 쿼리로 처리하는 안이 있다. 카드 생성 API 구현 전에 사용자와 확정한다.
 - 배포 구성: CloudFront 경로 분리까지만 정해졌다. 인프라 작업 때 정한다.
-- 디자인: 아직 없다. UI는 Tailwind 기본 스타일로 깔끔하게만 만든다.
 
 ## 작업 방식
 

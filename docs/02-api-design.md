@@ -150,6 +150,7 @@ Nov 2, 2026 · @유자
     "techName": "아이샤",
     "difficulty": "MID",
     "attemptCount": 12,
+    "bestResult": "PARTIAL",
     "lastRecord": { "practiceDate": "2026-10-30", "result": "PARTIAL" }
   }
 ]
@@ -157,6 +158,7 @@ Nov 2, 2026 · @유자
 
 - 정렬: 최근 기록 날짜 내림차순. 기록이 없는 카드는 생성일 기준으로 맨 위에 둔다.
 - `lastRecord`는 기록이 없으면 `null`.
+- `bestResult`: 카드 기록 중 가장 좋은 결과(`SUCCESS` > `PARTIAL` > `FAIL`), 기록이 없으면 `null`. 프론트는 이 값으로 성장 단계(담아둠·도전 중·감 잡는 중·완성)를 매핑하고, 통계 화면의 성장 현황도 이 목록으로 계산한다. 단계 이름을 서버가 내려주지 않는 이유: 단계는 화면 표현이고, 이름·그림이 바뀌어도 API를 바꾸지 않기 위해서다 (`01-requirements.md` 4.1).
 
 **생성 요청**
 
@@ -176,10 +178,12 @@ Nov 2, 2026 · @유자
   "difficulty": "MID",
   "pinnedMemo": "골반 더 열기",
   "firstRecordDate": "2026-09-12",
+  "firstSuccessDate": "2026-10-03",
   "stats": { "attempt": 12, "success": 5, "partial": 4, "fail": 3 }
 }
 ```
 
+- `firstRecordDate`, `firstSuccessDate`는 해당 기록이 없으면 `null`. `firstSuccessDate`는 완성 단계의 "MM.DD 첫 성공" 안내에 쓴다. 성장 단계는 `stats`로 프론트에서 계산한다(`success > 0`이면 완성).
 - 기록 목록은 상세에 포함하지 않고 기록 API로 따로 불러온다 (페이징 때문).
 - 수정: 바꿀 값만 보낸다. 기술명을 바꾸면 이전 기술명 사용 횟수는 줄고 새 기술명은 늘어난다.
 

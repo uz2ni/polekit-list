@@ -134,8 +134,8 @@ withdrawn\_users(탈퇴 회원 보관)는 다른 테이블과 FK 없이 독립�
 | 화면·API | 쿼리 요지 | 쓰는 인덱스 |
 | --- | --- | --- |
 | 기록 목록 (커서) | `WHERE card_id = ? AND (practice_date, id) < (?, ?) ORDER BY practice_date DESC, id DESC LIMIT 21` | idx\_record\_card\_date |
-| 카드 상세 통계, 첫 기록일 | `WHERE card_id = ?` 결과별 COUNT, MIN(practice\_date) | idx\_record\_card\_date |
-| 카드 목록 | 내 기록을 card\_id로 묶어 시도 횟수·최근 기록일 집계 후 카드와 조인 | idx\_record\_user\_date |
+| 카드 상세 통계, 첫 기록일, 첫 성공일 | `WHERE card_id = ?` 결과별 COUNT, MIN(practice\_date), `MIN(practice_date) FILTER (WHERE result = 'SUCCESS')` | idx\_record\_card\_date |
+| 카드 목록 | 내 기록을 card\_id로 묶어 시도 횟수·최근 기록일·가장 좋은 결과(`bool_or(result = 'SUCCESS')`, `bool_or(result = 'PARTIAL')`) 집계 후 카드와 조인 | idx\_record\_user\_date |
 | 주간 출석률 | `COUNT(DISTINCT practice_date) WHERE user_id = ? AND practice_date BETWEEN 월요일 AND 일요일` | idx\_record\_user\_date |
 | 출석 달력 | `SELECT DISTINCT practice_date WHERE user_id = ? AND 해당 월` | idx\_record\_user\_date |
 | 최근 시도한 기술 | `SELECT DISTINCT ON (card_id) ... ORDER BY card_id, practice_date DESC, id DESC`로 카드별 최신 기록을 뽑은 뒤 날짜순 상위 5개 | idx\_record\_user\_date |
@@ -143,6 +143,7 @@ withdrawn\_users(탈퇴 회원 보관)는 다른 테이블과 FK 없이 독립�
 | 로그인·중복 확인 | `WHERE lower(email) = lower(?)` | uk\_users\_email\_lower |
 | 카드 중복 확인 | `WHERE user_id = ? AND tech_name_id = ?` | (user\_id, tech\_name\_id) UNIQUE |
 
+- 카드의 가장 좋은 결과(`bestResult`, 성장 단계 계산용)는 컬럼으로 저장하지 않고 카드 목록 집계에 함께 구한다. 같은 GROUP BY에서 `bool_or`를 두 번 더 계산할 뿐이라 쿼리가 늘지 않고, 기록 작성·수정·삭제 때 카드 값을 동기화할 필요도 없다(1장 "카드 통계는 조회 시 계산"과 같은 근거). `CASE WHEN bool_or(result = 'SUCCESS') THEN 'SUCCESS' WHEN bool_or(result = 'PARTIAL') THEN 'PARTIAL' WHEN count(*) > 0 THEN 'FAIL' END`로 정하고, 기록이 없는 카드는 LEFT JOIN 결과가 없어 `null`이 된다.
 - 기록 목록은 20건이 아니라 21건을 조회해, 21번째가 있으면 `hasNext = true`로 판단한다. 다음 페이지 존재 여부를 COUNT 쿼리 없이 알 수 있다.
 - 커서 조건은 날짜가 같은 기록을 id로 구분하기 위해 (practice\_date, id)를 함께 비교한다. PostgreSQL은 이 행 비교를 인덱스 범위 검색으로 처리한다.
 - 자동완성은 접두어 일치 결과를 먼저, 중간 일치 결과를 뒤에 보여준다. pg\_trgm은 3글자 단위로 색인하므로 1\~2글자 입력과 한글 처리는 구현 시 EXPLAIN과 실제 데이터로 검증한다. 필요하면 짧은 입력은 접두어 검색만 쓴다.

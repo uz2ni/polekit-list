@@ -145,7 +145,7 @@ v3에서 뺀 것: 캐릭터, Jua 글꼴, 컨페티, 기울어진 도장, 장난�
 - 그림은 40×40 SVG 하나(`<PlantIcon :stage>`)로 만들고, 단계별로 부품(씨앗·줄기·잎·봉오리·꽃)의 표시 여부만 바꾼다. 경로 데이터는 시안 `V3RecordList` 보드에서 그대로 가져온다. v3 5단계에 있던 "자라는 중"(잎 3장)은 없앴다.
 - 상세의 다음 단계 문구: 담아둠 "첫 기록을 남겨보세요", 도전 중·감 잡는 중 "성공 한 번이면 완성", 완성 "MM.DD 첫 성공".
 - 저장·수정·삭제 전후 단계를 비교해서 **올라갔을 때만** 단계 상승 알림을 띄운다.
-- ⚠️ **API 변경 필요**: 카드 목록 응답에 단계 계산용 값이 없다(`attemptCount`, `lastRecord`만 있음). `GET /api/cards` 항목에 `bestResult`(`SUCCESS / PARTIAL / FAIL / null`)를 추가해야 한다. 상세 문구의 "첫 성공 날짜"까지 쓰려면 `firstSuccessDate`도 필요(선택). `02-api-design.md`·`03-db-design.md`에 반영 필요.
+- ✅ **API 반영됨 (12.14)**: `GET /api/cards` 항목에 `bestResult`(`SUCCESS / PARTIAL / FAIL / null`), 카드 상세에 `firstSuccessDate`를 추가했다(`02-api-design.md` 6장, `03-db-design.md` 4장).
 
 ### 2.2 난이도 `<DifficultyChip>`
 
@@ -287,8 +287,8 @@ API `INTRO / BASIC / MID / HIGH` ↔ `입문 / 초급 / 중급 / 고급`.
 
 ## 8. 아직 정할 것 / 다른 문서 반영 필요
 
-- **카드 목록 API에 `bestResult` 추가** — 화분 단계·성장 현황에 필요. `02-api-design.md` 6장 목록 응답과 카드 목록 쿼리(`03-db-design.md`)에 반영해야 한다. 카드 목록 쿼리에서 `bool_or(result = 'SUCCESS')`, `bool_or(result = 'PARTIAL')`, `count(*)`를 함께 집계해 우선순위로 정하면 된다. (예전 초안의 `successCount` 대신)
-- **성장 단계 정책** — "성공 한 번 = 완성, 가장 좋은 결과로 4단계"는 기획 정책이다. `01-requirements.md` 정책·화면 구성에 반영해야 한다.
-- **기획에 없던 화면 요소**(v3에서 추가): 기록장 WeekStrip, 화분 4단계와 단계 상승 알림, 통계 "성장 현황", 탈퇴 동의 체크. 확정되면 `01-requirements.md` 8장 화면 구성에 반영한다.
+- ~~카드 목록 API에 `bestResult` 추가~~ → 12.14 반영 (`02-api-design.md` 6장 목록·상세 응답, `03-db-design.md` 4장 카드 목록·상세 쿼리). 상세에는 `firstSuccessDate`도 추가.
+- ~~성장 단계 정책~~ → 12.14 반영 (`01-requirements.md` 2장 용어, 3.1, 4.1 "성장 단계").
+- ~~기획에 없던 화면 요소~~ → 12.14 반영 (`01-requirements.md` 3.1·3.4, 8장 화면 3·5·8·11과 주요 흐름 2).
 - **로고** — 지금은 임시(rose 둥근 사각형 + 흰 폴 아이콘 + "폴킷리스트" 글자). 별도 로고 디자인 여부는 미정, 배포 전에 정한다.
 - **폴크닉 세계관 로드맵(나중에)**: 2단계 = 내 폴메이트 캐릭터(출석·기록 경험치, 성공한 기술 = 캐릭터가 배운 동작), 3단계 = 폴크닉 연동(같은 계정으로 캐릭터·동작 공유). MVP 범위 밖.
